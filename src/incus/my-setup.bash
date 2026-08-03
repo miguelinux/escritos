@@ -4,6 +4,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+set -e
 
 my_manager=incus
 contenedor=$1
@@ -92,7 +93,7 @@ case $ID in
         #dnf -y install $packages_to_install
         #dnf -y install $packages_to_install_too
     #;;
-    centos)
+    centos | rocky)
         if [ -n "$http_proxy" ]
         then
             dnf_conf=$(mktemp)
@@ -124,7 +125,7 @@ esac
 
 # Create & setup user
 case $ID in
-    debian | centos)
+    debian | centos | rocky)
         $my_manager file push add-user-miguel.sh ${contenedor}/root/add-user-miguel.sh
         $my_manager exec ${contenedor} -- /root/add-user-miguel.sh $UID
 
