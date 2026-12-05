@@ -66,7 +66,7 @@ my_setup ()
     if [ -n "${VM_IMG_2}" ]
     then
         VM_EXTRA_BLOCKS+=" -drive file=${VM_IMG_2},format=${VM_IMG_FMT_2},cache=${VM_IMG_CACHE_2},if=none,index=1,id=disk1"
-        VM_EXTRA_BLOCKS+=" -device ide-hd,bus=ide.0,drive=disk1"
+        VM_EXTRA_BLOCKS+=" -device ide-hd,bus=ide.2,drive=disk1"
     fi
     if [ -n "${VM_ISO_1}" ]
     then
