@@ -51,7 +51,9 @@ die ()
 
 is_running ()
 {
-    if ps aux | grep qemu | grep --quiet "${VM_NAME}"
+    # Look only at QEMU processes started with "-name ${VM_NAME}": this
+    # script's own command line can also hold the name (-name, -f, -hda ...)
+    if pgrep -f "^[^ ]*qemu-(system-[^ ]+|kvm) (.* )?-name ${VM_NAME}( |$)" > /dev/null
     then
         die "Looks like Qemu is already running (${VM_NAME})"
     fi
